@@ -38,6 +38,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Fix OAuth metadata discovery when `auth.oauth.resource` contains a path. For `https://gateway.example.com/mcp`, the `401` challenge now advertises `https://gateway.example.com/.well-known/oauth-protected-resource/mcp`, and the gateway serves the metadata there without a token. Previously it advertised `/mcp/.well-known/oauth-protected-resource`, which returned `401`. The root metadata endpoint remains available, and resources without a path keep the same discovery URL. Configuration loading also rejects malformed or relative resource URLs, fragments, literal double quotes or backslashes in queries, invalid percent-encoding, consecutive path slashes and dot segments. An invalid resource prevents startup, and a rejected reload keeps the previous configuration running. **Upgrade note:** previously accepted resource identifiers such as `urn:mcpx` or `gateway` must be replaced with an absolute URL with a host before upgrading, or the gateway will fail to start. Valid queries and escaped path characters retain their configured values. (#228)
 
+- `mcpx scan`: the text report's next-step hint now chains `--emit-config` into the gateway with `;` instead of `&&`, so the gateway still starts when the scan exits 1 for a finding at or above `--fail-on` (#322).
+
 ### Changed
 
 - A test now fails when a `stdio.Config` field is neither compared in `sameSpawn` nor listed as deliberately ignored, so a new spawn setting cannot silently keep a stale child on reload (#281).
